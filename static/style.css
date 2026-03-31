@@ -1,0 +1,306 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Netflix inspired dark gradient background */
+    background: radial-gradient(ellipse at center, #1c1c1c 0%, #000000 100%);
+    color: #e5e5e5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #e50914; /* Netflix Red */
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #b3b3b3;
+}
+
+/* Input Section */
+.input-section {
+    background: rgba(30, 30, 30, 0.7);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    margin-bottom: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+#nlp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#text-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    font-size: 1.1rem;
+    color: #fff;
+    resize: vertical;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+#text-input:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#text-input::placeholder {
+    color: #8c8c8c;
+}
+
+/* Analyze Button */
+.analyze-btn {
+    align-self: flex-end;
+    background-color: #e50914; /* Netflix Red */
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 150px;
+}
+
+.analyze-btn:hover {
+    background-color: #f40612;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.6);
+}
+
+.analyze-btn:active {
+    transform: translateY(0);
+}
+
+.warning-message {
+    color: #ffcc00;
+    font-size: 0.95rem;
+    margin-top: -10px;
+    padding-left: 5px;
+}
+
+/* Results Section */
+.results-section {
+    animation: slideUp 0.8s ease-out;
+}
+
+.results-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #fff;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+/* Netflix Style Horizontal Cards */
+.cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 10px;
+    /* Hide scrollbar for cleaner look */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.cards-container::-webkit-scrollbar {
+    display: none;
+}
+
+.result-card {
+    background: #141414; /* Netflix darker card background */
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 25px;
+    min-width: 300px;
+    flex: 1;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-card:hover {
+    transform: scale(1.05); /* Hover scale effect */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+    z-index: 10;
+    border-color: #444;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    margin-right: 15px;
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    font-weight: 500;
+}
+
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Sentiment Details */
+.result-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.result-label.positive {
+    color: #46d369; /* Netflix style green */
+}
+
+.result-label.negative {
+    color: #e50914; /* Netflix Red */
+}
+
+.confidence-bar-container {
+    margin-top: auto;
+}
+
+.confidence-level {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: #46d369;
+    border-radius: 4px;
+    transition: width 1s ease-in-out;
+}
+
+/* Autocorrect Details */
+.corrected-text {
+    font-size: 1.2rem;
+    color: #fff;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* Language Details */
+.lang-info {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.lang-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.lang-code {
+    font-size: 1.1rem;
+    color: #999;
+}
+
+/* Loader Animation */
+.loader {
+    display: none;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid #fff;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .cards-container {
+        flex-direction: column;
+    }
+    
+    .result-card {
+        min-width: 100%;
+    }
+}
